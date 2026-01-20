@@ -38,3 +38,6 @@ coverage/
 .parcel-cache/
 .nuxt/
 .serverless/
+
+# 🔴 Claude Files (remove if you want to add .md file for everyone)
+CLAUDE.*
