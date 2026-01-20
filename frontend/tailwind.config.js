@@ -35,7 +35,8 @@ module.exports = {
         'brand-gradient': 'radial-gradient(circle at 0% 0%, #857ba1, #082e49)',
       },
       fontFamily: {
-        sans: ['Poppins', 'Inter', 'sans-serif'],
+        sans: ['var(--font-poppins)', 'Poppins', 'Inter', 'sans-serif'],
+        'league-spartan': ['var(--font-league-spartan)', 'sans-serif'],
       },
     },
   },
