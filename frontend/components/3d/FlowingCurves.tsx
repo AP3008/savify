@@ -1,16 +1,18 @@
 'use client';
 
-import { useRef } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
+import { useRef, useState, useEffect } from 'react';
+import { useFrame, useThree, invalidate } from '@react-three/fiber';
 import * as THREE from 'three';
 
-interface FlowingCurvesProps {
-  isMobile?: boolean;
-}
-
-export default function FlowingCurves({ isMobile = false }: FlowingCurvesProps) {
+export default function FlowingCurves() {
   const groupRef = useRef<THREE.Group>(null);
-  const { pointer } = useThree();
+  const { pointer, size } = useThree();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    // Detect mobile based on canvas size
+    setIsMobile(size.width < 768);
+  }, [size.width]);
 
   // Smooth mouse tracking with lerp
   const targetRotation = useRef({ x: 0, y: 0 });
@@ -20,6 +22,9 @@ export default function FlowingCurves({ isMobile = false }: FlowingCurvesProps) 
     if (groupRef.current) {
       // Base auto-rotation
       groupRef.current.rotation.y += delta * 0.15;
+
+      // Request next frame for continuous animation
+      invalidate();
 
       if (!isMobile) {
         // Mouse interaction: update target rotation
@@ -82,5 +87,12 @@ export default function FlowingCurves({ isMobile = false }: FlowingCurvesProps) 
     );
   }
 
-  return <group ref={groupRef}>{ribbons}</group>;
+  return (
+    <>
+      <ambientLight intensity={0.4} />
+      <pointLight position={[5, 5, 5]} intensity={1.2} color="#4adeed" />
+      <pointLight position={[-5, -5, 5]} intensity={0.6} color="#120052" />
+      <group ref={groupRef}>{ribbons}</group>
+    </>
+  );
 }
