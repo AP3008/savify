@@ -13,7 +13,7 @@ export default function Footer() {
       {/* Desktop */}
       <div className="hidden md:block relative z-10">
         {/* Top bar with icons and contact */}
-        <div className="max-w-6xl mx-auto mb-24">
+        <div className="max-w-6xl mx-auto mb-24 pl-12">
           <div className="flex items-center justify-between">
             {/* Social Icons Left */}
             <div className="flex items-center space-x-6">
@@ -40,7 +40,7 @@ export default function Footer() {
             </div>
 
             {/* Slogan center */}
-            <div className="text-center">
+            <div className="text-center flex-1 flex items-center justify-center">
               <p className="text-2xl font-bold leading-snug text-white">
                 Simplify Your Finances.
                 <br />
