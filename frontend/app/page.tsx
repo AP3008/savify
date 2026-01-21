@@ -43,7 +43,7 @@ const FeatureSlideshow = () => {
   }, []);
 
   return (
-    <section className="relative py-20 px-6 bg-gradient-to-br from-grayblue-1 to-brand-blue overflow-hidden">
+    <section className="relative py-20 px-6 bg-gradient-to-b from-grayblue-1 via-brand-blue to-brand-indigo overflow-hidden">
       {/* Subtle glow effect */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-brand-cyan/10 rounded-full blur-3xl"></div>
 
@@ -189,7 +189,7 @@ const SavingsCalculator = () => {
   const maxValue = Math.max(...chartData, 1);
 
   return (
-    <section className="relative py-20 px-6 bg-gradient-to-br from-brand-blue via-grayblue-2 to-brand-indigo overflow-hidden">
+    <section className="relative py-20 px-6 bg-gradient-to-b from-brand-indigo via-grayblue-2 to-grayblue-1 overflow-hidden">
       {/* Decorative elements */}
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-brand-cyan/10 rounded-full blur-3xl"></div>
 
@@ -346,7 +346,7 @@ const FAQ = () => {
   ];
 
   return (
-    <section className="relative py-20 px-6 bg-gradient-to-br from-grayblue-2 via-brand-blue to-brand-indigo overflow-hidden">
+    <section className="relative py-20 px-6 bg-gradient-to-b from-grayblue-1 via-brand-blue to-brand-indigo overflow-hidden">
       {/* Decorative glow */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-brand-cyan/10 rounded-full blur-3xl"></div>
 

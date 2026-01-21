@@ -21,7 +21,7 @@ export default function Features() {
   ];
 
   return (
-    <section className="relative py-24 px-6 md:px-12 lg:px-24 bg-gradient-to-b from-brand-indigo via-brand-blue to-brand-indigo overflow-hidden">
+    <section className="relative py-24 px-6 md:px-12 lg:px-24 bg-gradient-to-b from-brand-indigo/0 via-brand-blue to-grayblue-1 overflow-hidden">
       {/* Subtle background pattern */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute inset-0" style={{
