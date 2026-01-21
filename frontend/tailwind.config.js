@@ -35,7 +35,11 @@ module.exports = {
         'brand-gradient': 'radial-gradient(circle at 0% 0%, #857ba1, #082e49)',
       },
       fontFamily: {
+        // Primary sans-serif font stack for body text
         sans: ['Poppins', 'Inter', 'sans-serif'],
+        // League Spartan: Display font used for the Savify logo text
+        // Usage: className="font-league-spartan"
+        'league-spartan': ['var(--font-league-spartan)', 'sans-serif'],
       },
     },
   },
