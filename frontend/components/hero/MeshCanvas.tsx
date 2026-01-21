@@ -1,15 +1,13 @@
 'use client';
 
-/**
+/*
  * MeshCanvas - Interactive generative mesh background using HTML5 Canvas
  * Creates flowing sine-wave lines with mouse-driven ripple distortion
  */
 
 import { useEffect, useRef, useCallback } from 'react';
 
-// ============================================================================
-// TYPES
-// ============================================================================
+//Types
 
 interface WaveLine {
   baseY: number;
@@ -30,9 +28,8 @@ interface MouseState {
   strength: number;
 }
 
-// ============================================================================
+
 // CONSTANTS
-// ============================================================================
 
 const WAVE_COLORS = ['#4adeed', '#6dd5ed', '#8eeaf4', '#3bc4d9'];
 const WAVE_COUNT = 20;
@@ -40,9 +37,9 @@ const RIPPLE_RADIUS = 250;
 const MOUSE_LERP_FACTOR = 0.08;
 const RIPPLE_FADE_FACTOR = 0.05;
 
-// ============================================================================
-// UTILITY FUNCTIONS
-// ============================================================================
+
+// WAVE FUNCTION CALCULATIONS 
+
 
 function generateWaveLines(count: number): WaveLine[] {
   return Array.from({ length: count }, (_, i) => {
@@ -83,9 +80,7 @@ function calculateRippleEffect(
   return rippleWave * smoothFalloff * strength * 35;
 }
 
-// ============================================================================
-// COMPONENT
-// ============================================================================
+//Components 
 
 export default function MeshCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);

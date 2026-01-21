@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { Poppins, League_Spartan } from "next/font/google";
 import "./globals.css";
 
-/**
- * Primary font: Poppins
- * Used throughout the application for body text and general UI
+/*
+ * Poppins Used throughout the application for body text and general UI
  */
 const poppins = Poppins({
   subsets: ["latin"],
@@ -12,10 +11,8 @@ const poppins = Poppins({
   weight: "400"
 });
 
-/**
- * Display font: League Spartan
- * Used for the Savify logo text ("avify" portion) in the hero section
- * Bold weight (700) is used for the logo display
+/*
+ *  League Spartan used in the logo
  */
 const leagueSpartan = League_Spartan({
   subsets: ["latin"],
@@ -36,7 +33,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${poppins.variable} ${leagueSpartan.variable} font-sans antialiased`}
+        className={`${poppins.variable} font-sans antialiased`}
         suppressHydrationWarning
       >
         {children}
