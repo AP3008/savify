@@ -12,40 +12,27 @@ const AnimatedLogo = forwardRef<HTMLDivElement, AnimatedLogoProps>(
   ({ size = 'large', className = '' }, ref) => {
     const sizeConfig = {
       large: {
-        imageSize: 100,
-        textSize: 'text-7xl md:text-8xl',
-        spacing: '-ml-2',
+        width: 400,
+        height: 120,
       },
       navbar: {
-        imageSize: 36,
-        textSize: 'text-2xl',
-        spacing: '-ml-1',
+        width: 120,
+        height: 36,
       },
     };
 
     const config = sizeConfig[size];
 
     return (
-      <div
-        ref={ref}
-        className={`flex items-center ${className}`}
-      >
-        {/* S Logo Image */}
+      <div ref={ref} className={className}>
         <Image
-          src="/logo-savify-no-background.png"
-          alt="S"
-          width={config.imageSize}
-          height={config.imageSize}
+          src="/images/full-logo-no-bg.png"
+          alt="Savify"
+          width={config.width}
+          height={config.height}
           className="object-contain"
           priority
         />
-
-        {/* "avify" text in League Spartan */}
-        <span
-          className={`font-league-spartan font-bold text-white ${config.textSize} ${config.spacing} tracking-tight`}
-        >
-          avify
-        </span>
       </div>
     );
   }
