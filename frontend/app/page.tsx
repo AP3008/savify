@@ -43,30 +43,33 @@ const FeatureSlideshow = () => {
   }, []);
 
   return (
-    <section className="py-16 px-6 bg-gray-50">
-      <div className="max-w-6xl mx-auto text-center mb-8">
-        <span className="inline-block bg-blue-600 text-white text-sm font-semibold px-4 py-1 rounded-full mb-4">
+    <section className="relative py-20 px-6 bg-gradient-to-br from-grayblue-1 to-brand-blue overflow-hidden">
+      {/* Subtle glow effect */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-brand-cyan/10 rounded-full blur-3xl"></div>
+
+      <div className="relative z-10 max-w-6xl mx-auto text-center mb-12">
+        <span className="inline-block bg-brand-cyan/20 border border-brand-cyan/40 text-white text-sm font-semibold px-5 py-2 rounded-full mb-4 backdrop-blur-sm">
           Benefits
         </span>
-        <h2 className="text-4xl font-bold text-gray-900">
+        <h2 className="text-4xl md:text-5xl font-bold text-white">
           Simplify Your Finances, Savify Your Future.
         </h2>
       </div>
 
       <div
-        className={`max-w-4xl mx-auto bg-white rounded-2xl shadow-lg p-8 transition-opacity duration-300 ${
+        className={`relative z-10 max-w-5xl mx-auto bg-white/5 backdrop-blur-md rounded-3xl border border-white/10 p-8 md:p-10 transition-opacity duration-300 ${
           fadeOut ? "opacity-0" : "opacity-100"
         }`}
       >
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div className="grid md:grid-cols-2 gap-10 items-center">
           <div>
-            <h3 className="text-2xl font-bold text-gray-900 mb-4">
+            <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
               {slides[activeFeature].title}
             </h3>
-            <p className="text-gray-600">{slides[activeFeature].text}</p>
+            <p className="text-white/70 leading-relaxed">{slides[activeFeature].text}</p>
           </div>
 
-          <div className="bg-gray-100 rounded-xl p-6 flex items-center justify-center">
+          <div className="bg-gradient-to-br from-brand-cyan/10 to-brand-indigo/10 rounded-2xl p-8 flex items-center justify-center border border-white/10">
             <img
               src={slides[activeFeature].image}
               alt="Feature"
@@ -77,7 +80,7 @@ const FeatureSlideshow = () => {
       </div>
 
       {/* Indicator dots */}
-      <div className="flex justify-center gap-2 mt-6">
+      <div className="relative z-10 flex justify-center gap-3 mt-8">
         {slides.map((_, idx) => (
           <button
             key={idx}
@@ -88,8 +91,8 @@ const FeatureSlideshow = () => {
                 setFadeOut(false);
               }, 400);
             }}
-            className={`w-3 h-3 rounded-full ${
-              idx === activeFeature ? "bg-blue-600" : "bg-gray-300"
+            className={`w-3 h-3 rounded-full transition-all duration-300 ${
+              idx === activeFeature ? "bg-brand-cyan w-8" : "bg-white/30 hover:bg-white/50"
             }`}
           />
         ))}
@@ -104,7 +107,7 @@ const WhySavifyMarquee = () => {
   const text = "Why Savify • Why Savify • Why Savify • Why Savify • Why Savify • ";
 
   return (
-    <div className="overflow-hidden bg-gray-50 py-10">
+    <div className="overflow-hidden bg-brand-indigo py-16 border-y border-brand-cyan/20">
       <div className="marquee">
         <div className="track">
           <span className="marquee-text">{text}</span>
@@ -127,9 +130,11 @@ const WhySavifyMarquee = () => {
 
         .marquee-text {
           font-size: 3rem;
-          font-weight: 600;
-          color: #6b7280;
-          padding-right: 2rem;
+          font-weight: 700;
+          color: rgba(74, 222, 237, 0.3);
+          padding-right: 3rem;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
         }
 
         @keyframes scroll {
@@ -184,76 +189,81 @@ const SavingsCalculator = () => {
   const maxValue = Math.max(...chartData, 1);
 
   return (
-    <section className="py-16 px-6 bg-gray-50">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl font-bold text-blue-600 text-center mb-8">
+    <section className="relative py-20 px-6 bg-gradient-to-br from-brand-blue via-grayblue-2 to-brand-indigo overflow-hidden">
+      {/* Decorative elements */}
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-brand-cyan/10 rounded-full blur-3xl"></div>
+
+      <div className="relative z-10 max-w-6xl mx-auto">
+        <h2 className="text-4xl md:text-5xl font-bold text-white text-center mb-12">
           Savings Growth Calculator
         </h2>
 
         <div className="grid md:grid-cols-2 gap-8">
           {/* Left */}
-          <div className="bg-white p-6 rounded-xl shadow-lg space-y-4">
-            <label className="block font-semibold">Initial Deposit</label>
+          <div className="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 shadow-xl space-y-4">
+            <label className="block font-semibold text-white text-sm">Initial Deposit</label>
             <input
               type="number"
               value={initialDeposit}
               onChange={(e) => setInitialDeposit(Number(e.target.value))}
-              className="w-full px-4 py-2 border rounded-lg"
+              className="w-full px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-brand-cyan"
             />
 
-            <label className="block font-semibold">Contributions</label>
+            <label className="block font-semibold text-white text-sm">Contributions</label>
             <input
               type="number"
               value={contribution}
               onChange={(e) => setContribution(Number(e.target.value))}
-              className="w-full px-4 py-2 border rounded-lg"
+              className="w-full px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-brand-cyan"
             />
 
-            <label className="block font-semibold">Contribution Frequency</label>
-            <div className="flex flex-col gap-2">
-              <label className="flex items-center gap-2">
+            <label className="block font-semibold text-white text-sm">Contribution Frequency</label>
+            <div className="flex flex-col gap-3">
+              <label className="flex items-center gap-3 text-white cursor-pointer">
                 <input
                   type="radio"
                   value="Weekly"
                   checked={frequency === "Weekly"}
                   onChange={(e) => setFrequency(e.target.value)}
+                  className="w-4 h-4 accent-brand-cyan"
                 />
                 Weekly
               </label>
-              <label className="flex items-center gap-2">
+              <label className="flex items-center gap-3 text-white cursor-pointer">
                 <input
                   type="radio"
                   value="Monthly"
                   checked={frequency === "Monthly"}
                   onChange={(e) => setFrequency(e.target.value)}
+                  className="w-4 h-4 accent-brand-cyan"
                 />
                 Monthly
               </label>
             </div>
 
-            <label className="block font-semibold">Years to Grow</label>
+            <label className="block font-semibold text-white text-sm">Years to Grow</label>
             <input
               type="number"
               value={years}
               onChange={(e) => setYears(Number(e.target.value))}
-              className="w-full px-4 py-2 border rounded-lg"
+              className="w-full px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-brand-cyan"
             />
 
-            <label className="block font-semibold">Average Annual Return (%)</label>
+            <label className="block font-semibold text-white text-sm">Average Annual Return (%)</label>
             <input
               type="number"
               value={interestRate}
               onChange={(e) => setInterestRate(Number(e.target.value))}
-              className="w-full px-4 py-2 border rounded-lg"
+              className="w-full px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-brand-cyan"
             />
           </div>
 
           {/* Right */}
-          <div className="bg-white p-6 rounded-xl shadow-lg">
-            <h3 className="text-2xl font-bold text-blue-600 text-center mb-4">
+          <div className="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 shadow-xl">
+            <h3 className="text-2xl font-bold text-brand-cyan text-center mb-4">
               Potential Future Balance
             </h3>
-            <p className="text-5xl font-bold text-center mb-8">
+            <p className="text-5xl font-bold text-white text-center mb-8">
               ${futureBalance.toFixed(2)}
             </p>
 
@@ -266,7 +276,7 @@ const SavingsCalculator = () => {
                     y1={i * 50}
                     x2="400"
                     y2={i * 50}
-                    stroke="#e5e7eb"
+                    stroke="rgba(255,255,255,0.1)"
                   />
                 ))}
 
@@ -279,7 +289,7 @@ const SavingsCalculator = () => {
                     })
                     .join(" ")}
                   fill="none"
-                  stroke="#4A90E2"
+                  stroke="#4adeed"
                   strokeWidth="3"
                 />
 
@@ -291,7 +301,7 @@ const SavingsCalculator = () => {
                       return `${x},${y}`;
                     })
                     .join(" ")} 400,200`}
-                  fill="rgba(74,144,226,0.2)"
+                  fill="rgba(74, 222, 237, 0.15)"
                 />
               </svg>
             </div>
@@ -336,31 +346,41 @@ const FAQ = () => {
   ];
 
   return (
-    <section className="py-16 px-6 bg-gray-50">
-      <h2 className="text-4xl font-bold text-blue-600 text-center mb-12">
-        Frequently Asked Questions
-      </h2>
+    <section className="relative py-20 px-6 bg-gradient-to-br from-grayblue-2 via-brand-blue to-brand-indigo overflow-hidden">
+      {/* Decorative glow */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-brand-cyan/10 rounded-full blur-3xl"></div>
 
-      <div className="max-w-3xl mx-auto space-y-4">
-        {faqs.map((faq, idx) => (
-          <div key={idx} className="bg-white rounded-xl shadow-md">
-            <button
-              className="w-full px-6 py-4 text-left font-semibold flex justify-between items-center"
-              onClick={() => setActiveIndex(activeIndex === idx ? null : idx)}
+      <div className="relative z-10 max-w-4xl mx-auto">
+        <h2 className="text-4xl md:text-5xl font-bold text-white text-center mb-12">
+          Frequently Asked Questions
+        </h2>
+
+        <div className="space-y-4">
+          {faqs.map((faq, idx) => (
+            <div
+              key={idx}
+              className="bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 overflow-hidden transition-all duration-300 hover:border-brand-cyan/50"
             >
-              {faq.question}
-              <ChevronDown
-                className={`transition-transform ${
-                  activeIndex === idx ? "rotate-180" : ""
-                }`}
-              />
-            </button>
+              <button
+                className="w-full px-6 py-5 text-left font-semibold text-white flex justify-between items-center gap-4 hover:bg-white/5 transition-colors"
+                onClick={() => setActiveIndex(activeIndex === idx ? null : idx)}
+              >
+                <span className="text-lg">{faq.question}</span>
+                <ChevronDown
+                  className={`flex-shrink-0 transition-transform text-brand-cyan ${
+                    activeIndex === idx ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
 
-            {activeIndex === idx && (
-              <div className="px-6 py-4 bg-gray-50">{faq.answer}</div>
-            )}
-          </div>
-        ))}
+              {activeIndex === idx && (
+                <div className="px-6 py-5 bg-white/5 border-t border-white/10 text-white/80 leading-relaxed">
+                  {faq.answer}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -386,21 +406,10 @@ export default function HomePage() {
       <Navbar />
       <MeshHeroSection />
       <Features />
-
-      <div className="bg-white text-gray-900">
-        <FeatureSlideshow />
-      </div>
-
+      <FeatureSlideshow />
       <WhySavifyMarquee />
-
-      <div className="bg-white text-gray-900">
-        <SavingsCalculator />
-      </div>
-
-      <div className="bg-white text-gray-900">
-        <FAQ />
-      </div>
-
+      <SavingsCalculator />
+      <FAQ />
       <Footer />
     </div>
   );
