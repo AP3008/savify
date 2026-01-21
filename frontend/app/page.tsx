@@ -384,7 +384,7 @@ export default function HomePage() {
       `}</style>
 
       <Navbar />
-      <HeroSection />
+      <MeshHeroSection />
       <Features />
 
       <div className="bg-white text-gray-900">
