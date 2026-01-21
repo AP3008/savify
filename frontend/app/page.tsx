@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Features from "@/components/Features";
-import HeroSection from "@/components/HeroSection";
+import MeshHeroSection from "@/components/hero/MeshHeroSection";
 
 
 // Feature Slideshow
